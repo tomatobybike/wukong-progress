@@ -16,9 +16,3 @@ exports[`progress snapshot > renders stable text output 1`] = `
 Compile Compile [███░░░░░░░] 30% 3/10
 "
 `;
-
-exports[`progress snapshot > stable render 1`] = `
-"{"type":"progress","bars":[{"name":"","current":0,"total":10,"percent":0,"complete":false}]}
-{"type":"progress","bars":[{"name":"","current":5,"total":10,"percent":50,"complete":false}]}
-"
-`;

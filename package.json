@@ -25,18 +25,15 @@
   "author": "Tom <tomatobybike@gmail.com>",
   "type": "module",
   "exports": {
-    ".": "./src/index.mjs"
+    ".": "./dist/index.mjs"
   },
   "main": "dist/index.mjs",
   "module": "dist/index.mjs",
-  "bin": {
-    "wukong-progress": "dist/index.mjs"
-  },
   "files": [
-    "bin/",
+    "dist/",
     "src/",
     "README.md",
-    "README.zh.md"
+    "README.zh-CN.md"
   ],
   "scripts": {
     "build": "node scripts/build.js",
@@ -46,8 +43,9 @@
     "lint": "eslint src --ext .js,.mjs src",
     "lint:fix": "eslint src --ext .js,.mjs --fix",
     "pack": "npm pack",
-    "prepare": "husky install",
-    "prepublishOnly": "yarn lint && yarn build",
+    "prepack": "yarn build",
+    "prepare": "husky",
+    "prepublishOnly": "yarn lint",
     "prettierall": "npx prettier --write 'src/**/*.{js,jsx}'",
     "push:tags": "git push origin main --follow-tags",
     "prerelease": "yarn lint",
@@ -56,7 +54,6 @@
     "release:minor": "yarn lint && standard-version --release-as minor",
     "release:patch": "yarn lint && standard-version --release-as patch",
     "release:rollback": "git reset --hard HEAD~1 && git tag -d $(git tag --points-at HEAD~1)",
-    "report": "wukong-progress report ./profile.json -o my-report.html --open",
     "sort": "sort-package-json",
     "test": "npm run test:node && npm run test:vitest",
     "test:node": "node --test test/node/render.node.test.mjs",
@@ -81,6 +78,7 @@
   },
   "devDependencies": {
     "@trivago/prettier-plugin-sort-imports": "6.0.0",
+    "esbuild": "^0.21.3",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-config-prettier": "10.1.8",
